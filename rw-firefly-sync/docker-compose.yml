@@ -1,0 +1,13 @@
+# rw-firefly-sync: Receipt Wrangler receipts -> Firefly III transactions
+# Start: docker compose up -d --build     Logs: docker compose logs -f
+services:
+  rw-firefly-sync:
+    build: .
+    image: rw-firefly-sync:latest
+    container_name: rw_firefly_sync
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./state:/app/state
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

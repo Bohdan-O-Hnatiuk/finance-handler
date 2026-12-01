@@ -1,0 +1,16 @@
+# rw-share-import: receipt files from a watched folder -> Receipt Wrangler (Quick Scan)
+# Start: docker compose up -d --build     Logs: docker compose logs -f
+#
+# SHARE_PATH (set in .env) is the host folder to watch, e.g. C:/Users/<you>/Share
+services:
+  rw-share-import:
+    build: .
+    image: rw-share-import:latest
+    container_name: rw_share_import
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ${SHARE_PATH:-./share}:/share
+      - ./state:/app/state
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

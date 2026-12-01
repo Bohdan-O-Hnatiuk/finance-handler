@@ -1,0 +1,37 @@
+# --- Secrets: generated from *.template files, never commit ---
+.env
+.db.env
+*.env
+!*.env.template
+
+# --- Runtime data (personal financial data) ---
+receipt-wrangler/data/
+receipt-wrangler/sqlite/
+receipt-wrangler/logs/
+**/state/
+*.sqlite
+*.sqlite-journal
+*.log
+
+# --- Backups ---
+backup-*.zip
+*.sql
+*.tgz
+
+# --- Local scratch output ---
+Claude outputs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
